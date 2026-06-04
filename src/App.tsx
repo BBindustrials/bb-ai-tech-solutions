@@ -1,10 +1,12 @@
-// src/App.tsx
+import { RouterProvider } from 'react-router-dom';
+import { AuthProvider } from './contexts/AuthContext';
+import { router } from './routes';
+
 function App() {
   return (
-    <div>
-      <h1>BB AI Tech Solutions</h1>
-      <p>Platform initializing... Step 1 complete.</p>
-    </div>
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   );
 }
 
