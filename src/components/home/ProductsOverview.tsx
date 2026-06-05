@@ -121,6 +121,21 @@ export default function ProductsOverview() {
             </p>
           </div>
 
+          <style>{`
+            @media (max-width: 768px) {
+              .product-row-responsive {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 1.5rem !important;
+              }
+              .product-row-responsive > div {
+                width: 100% !important;
+              }
+              [style*="direction: rtl"] {
+                direction: ltr !important;
+            }
+          `}</style>
+
           {/* Alternating Product Layout */}
           {products.map((product, index) => {
             const details = productDetails[product.slug] || { 
@@ -138,9 +153,9 @@ export default function ProductsOverview() {
                 style={{
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
-                  gap: '4rem',
+                  gap: '2rem',
                   alignItems: 'center',
-                  marginBottom: index === products.length - 1 ? '0' : '5rem',
+                  marginBottom: index === products.length - 1 ? '0' : '3rem',
                   direction: isEven ? 'ltr' : 'rtl',
                 }}
               >

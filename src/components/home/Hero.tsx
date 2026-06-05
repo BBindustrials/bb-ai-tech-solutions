@@ -47,9 +47,9 @@ export default function Hero() {
           </div>
           
           <h1 style={{
-            fontSize: '4rem',
+             fontSize: 'clamp(1.75rem, 5vw, 3.5rem)',
             fontWeight: '400',
-            marginBottom: '1.5rem',
+            marginBottom: '1rem',
             lineHeight: 1.2,
             fontFamily: 'var(--font-serif)',
           }}>
@@ -69,7 +69,12 @@ export default function Hero() {
             Empowering institutions across Africa with cutting-edge artificial intelligence 
             and digital transformation solutions.
           </p>
-          
+          <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+          gap: '1rem',
+        }}></div>  
+        
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/request-demo">
               <button className="btn btn-primary" style={{ fontSize: '1.125rem', padding: '1rem 2rem' }}>
