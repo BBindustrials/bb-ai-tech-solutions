@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../../utils/supabaseClient';
-import type { Product } from '../../types';
+import { Product } from '../../types';
 import WaitlistModal from '../common/WaitlistModal';
 
 // Import local product images
@@ -97,10 +97,74 @@ export default function ProductsOverview() {
 
   return (
     <>
+      <style>
+        {`
+          /* Desktop styles - alternating layout */
+          @media (min-width: 769px) {
+            .product-row {
+              display: grid !important;
+              grid-template-columns: 1fr 1fr !important;
+              gap: 4rem !important;
+              align-items: center !important;
+              margin-bottom: 5rem !important;
+            }
+            
+            .product-row-even {
+              direction: ltr !important;
+            }
+            
+            .product-row-odd {
+              direction: rtl !important;
+            }
+            
+            .product-image {
+              direction: ltr !important;
+            }
+            
+            .product-content {
+              direction: ltr !important;
+            }
+          }
+          
+          /* Mobile styles - stacked with image on top */
+          @media (max-width: 768px) {
+            .product-row {
+              display: flex !important;
+              flex-direction: column !important;
+              gap: 1.5rem !important;
+              margin-bottom: 3rem !important;
+            }
+            
+            .product-row-even,
+            .product-row-odd {
+              direction: ltr !important;
+            }
+            
+            .product-image {
+              order: 1 !important;
+              width: 100% !important;
+            }
+            
+            .product-content {
+              order: 2 !important;
+              width: 100% !important;
+            }
+            
+            .product-image img {
+              width: 100% !important;
+              height: auto !important;
+              max-height: 250px !important;
+              object-fit: cover !important;
+              border-radius: 12px !important;
+            }
+          }
+        `}
+      </style>
+
       <section className="section" style={{ backgroundColor: 'var(--white)' }}>
         <div className="container">
           {/* Section Header */}
-          <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h2 style={{ 
               fontSize: '2.5rem', 
               marginBottom: '1rem', 
@@ -121,21 +185,6 @@ export default function ProductsOverview() {
             </p>
           </div>
 
-          <style>{`
-            @media (max-width: 768px) {
-              .product-row-responsive {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 1.5rem !important;
-              }
-              .product-row-responsive > div {
-                width: 100% !important;
-              }
-              [style*="direction: rtl"] {
-                direction: ltr !important;
-            }
-          `}</style>
-
           {/* Alternating Product Layout */}
           {products.map((product, index) => {
             const details = productDetails[product.slug] || { 
@@ -150,17 +199,10 @@ export default function ProductsOverview() {
             return (
               <div 
                 key={product.id}
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '1fr 1fr',
-                  gap: '2rem',
-                  alignItems: 'center',
-                  marginBottom: index === products.length - 1 ? '0' : '3rem',
-                  direction: isEven ? 'ltr' : 'rtl',
-                }}
+                className={`product-row ${isEven ? 'product-row-even' : 'product-row-odd'}`}
               >
                 {/* Image Section */}
-                <div style={{ direction: 'ltr' }}>
+                <div className="product-image">
                   <div style={{
                     borderRadius: '12px',
                     overflow: 'hidden',
@@ -168,12 +210,16 @@ export default function ProductsOverview() {
                     transition: 'transform 0.3s ease, box-shadow 0.3s ease',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'translateY(-8px)';
-                    e.currentTarget.style.boxShadow = '0 30px 50px rgba(0,0,0,0.15)';
+                    if (window.innerWidth > 768) {
+                      e.currentTarget.style.transform = 'translateY(-8px)';
+                      e.currentTarget.style.boxShadow = '0 30px 50px rgba(0,0,0,0.15)';
+                    }
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.boxShadow = '0 20px 40px rgba(0,0,0,0.1)';
+                    if (window.innerWidth > 768) {
+                      e.currentTarget.style.transform = 'translateY(0)';
+                      e.currentTarget.style.boxShadow = '0 20px 40px rgba(0,0,0,0.1)';
+                    }
                   }}>
                     <img 
                       src={productImage} 
@@ -188,7 +234,7 @@ export default function ProductsOverview() {
                 </div>
 
                 {/* Content Section */}
-                <div style={{ direction: 'ltr' }}>
+                <div className="product-content">
                   {/* Status Badge */}
                   <div style={{ marginBottom: '1rem' }}>
                     <span style={{
@@ -208,7 +254,7 @@ export default function ProductsOverview() {
 
                   {/* Product Name */}
                   <h3 style={{ 
-                    fontSize: '2rem', 
+                    fontSize: '1.75rem', 
                     fontWeight: '400',
                     marginBottom: '0.5rem',
                     fontFamily: 'var(--font-serif)',
@@ -220,8 +266,8 @@ export default function ProductsOverview() {
                   {/* Tagline */}
                   {product.tagline && (
                     <p className="gold-italic" style={{ 
-                      marginBottom: '1.5rem', 
-                      fontSize: '1.1rem',
+                      marginBottom: '1rem', 
+                      fontSize: '1rem',
                       fontFamily: 'var(--font-serif)',
                     }}>
                       {product.tagline}
@@ -234,7 +280,7 @@ export default function ProductsOverview() {
                     marginBottom: '1.5rem', 
                     lineHeight: 1.7, 
                     fontFamily: 'var(--font-serif)',
-                    fontSize: '1rem',
+                    fontSize: '0.95rem',
                   }}>
                     {details.fullDescription}
                   </p>
@@ -242,13 +288,13 @@ export default function ProductsOverview() {
                   {/* Problem Statement */}
                   <div style={{ 
                     backgroundColor: 'var(--gray-50)', 
-                    padding: '1rem 1.25rem',
+                    padding: '1rem',
                     borderRadius: '8px',
                     marginBottom: '1.5rem',
                     borderLeft: `3px solid var(--gold)`,
                   }}>
                     <p style={{ 
-                      fontSize: '0.9rem', 
+                      fontSize: '0.85rem', 
                       color: 'var(--gray-700)',
                       fontFamily: 'var(--font-serif)',
                       fontStyle: 'italic',
@@ -264,19 +310,19 @@ export default function ProductsOverview() {
                       fontWeight: '500', 
                       marginBottom: '0.75rem', 
                       fontFamily: 'var(--font-sans)', 
-                      fontSize: '0.9rem',
+                      fontSize: '0.85rem',
                       color: 'var(--charcoal)',
                     }}>
                       Key Benefits:
                     </p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-                      {details.keyBenefits.map((benefit, idx) => (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                      {details.keyBenefits.slice(0, 4).map((benefit, idx) => (
                         <span key={idx} style={{
                           backgroundColor: 'var(--gray-100)',
                           color: 'var(--gray-700)',
-                          padding: '0.4rem 0.8rem',
+                          padding: '0.3rem 0.7rem',
                           borderRadius: '4px',
-                          fontSize: '0.8rem',
+                          fontSize: '0.75rem',
                           fontFamily: 'var(--font-serif)',
                         }}>
                           ✓ {benefit}
@@ -291,11 +337,12 @@ export default function ProductsOverview() {
                       href={product.cta_link || 'https://bbedtech.com'} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      style={{ textDecoration: 'none' }}
+                      style={{ textDecoration: 'none', display: 'block' }}
                     >
                       <button className="btn btn-primary" style={{ 
-                        padding: '0.75rem 2rem',
-                        fontSize: '1rem',
+                        padding: '0.7rem 1.5rem',
+                        fontSize: '0.9rem',
+                        width: '100%',
                       }}>
                         Check it out →
                       </button>
@@ -309,8 +356,8 @@ export default function ProductsOverview() {
                       })}
                       className="btn-waitlist" 
                       style={{ 
-                        padding: '0.75rem 2rem',
-                        fontSize: '1rem',
+                        padding: '0.7rem 1.5rem',
+                        fontSize: '0.9rem',
                         backgroundColor: 'transparent',
                         color: 'var(--gold)',
                         border: '1px solid var(--gold)',
@@ -318,6 +365,7 @@ export default function ProductsOverview() {
                         cursor: 'pointer',
                         transition: 'all 0.2s ease',
                         fontFamily: 'var(--font-sans)',
+                        width: '100%',
                       }}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.backgroundColor = 'var(--gold)';
@@ -337,11 +385,11 @@ export default function ProductsOverview() {
           })}
 
           {/* View All Solutions Link */}
-          <div style={{ textAlign: 'center', marginTop: '4rem' }}>
+          <div style={{ textAlign: 'center', marginTop: '3rem' }}>
             <Link to="/solutions">
               <button className="btn btn-secondary" style={{ 
-                padding: '0.75rem 2rem',
-                fontSize: '1rem',
+                padding: '0.7rem 1.8rem',
+                fontSize: '0.9rem',
               }}>
                 Explore all solutions →
               </button>

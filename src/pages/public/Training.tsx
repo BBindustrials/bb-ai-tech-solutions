@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -7,6 +8,7 @@ import { supabase } from '../../utils/supabaseClient';
 
 export default function Training() {
   const [selectedProgram, setSelectedProgram] = useState<any>(null);
+  const [bookingType, setBookingType] = useState<'individual' | 'organization'>('individual');
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -22,220 +24,310 @@ export default function Training() {
 
   const trainingPrograms = [
     {
-      id: 'ai-fundamentals',
-      title: 'AI Fundamentals for Beginners',
-      category: 'Artificial Intelligence',
+      id: 'excel-professionals',
+      title: 'Excel for Office Professionals',
+      category: 'Productivity',
+      duration: '4 Weeks',
+      format: 'Virtual + In-person',
+      level: 'Beginner to Intermediate',
+      description: 'Master Microsoft Excel for office productivity. Learn data entry, formulas, pivot tables, charts, and automation techniques to boost your workplace efficiency.',
+      curriculum: [
+        'Excel Interface and Navigation',
+        'Basic and Advanced Formulas',
+        'Data Validation and Conditional Formatting',
+        'Pivot Tables and Pivot Charts',
+        'Data Visualization and Dashboards',
+        'Macros and Automation Basics',
+        'Excel for Reporting and Analysis',
+        'Real-world Office Projects'
+      ],
+      learningOutcomes: [
+        'Create professional spreadsheets',
+        'Automate repetitive tasks',
+        'Analyze data like a pro',
+        'Build interactive dashboards',
+        'Increase office productivity by 50%'
+      ],
+      targetAudience: [
+        'Office administrators',
+        'Executive assistants',
+        'Finance officers',
+        'Project managers',
+        'Data entry professionals'
+      ],
+      prerequisites: 'Basic computer knowledge required.'
+    },
+    {
+      id: 'spss-professionals',
+      title: 'SPSS for Office Professionals',
+      category: 'Data Analysis',
+      duration: '5 Weeks',
+      format: 'Virtual + In-person',
+      level: 'Intermediate',
+      description: 'Learn statistical analysis using SPSS. Perfect for research officers, analysts, and professionals who need to analyze data and present insights.',
+      curriculum: [
+        'SPSS Interface Overview',
+        'Data Entry and Management',
+        'Descriptive Statistics',
+        'T-tests and ANOVA',
+        'Correlation and Regression',
+        'Chi-square Tests',
+        'Data Visualization in SPSS',
+        'Reporting and Interpretation'
+      ],
+      learningOutcomes: [
+        'Perform statistical analysis confidently',
+        'Interpret research data accurately',
+        'Create professional statistical reports',
+        'Make data-driven decisions',
+        'Present findings effectively'
+      ],
+      targetAudience: [
+        'Research officers',
+        'Data analysts',
+        'Graduate students',
+        'Market researchers',
+        'Policy analysts'
+      ],
+      prerequisites: 'Basic understanding of statistics recommended.'
+    },
+    {
+      id: 'data-analysis-government',
+      title: 'Data Analysis for Government Workers',
+      category: 'Government',
       duration: '6 Weeks',
       format: 'Virtual + In-person',
-      level: 'Beginner',
-      price: '₦150,000',
-      description: 'A comprehensive introduction to artificial intelligence concepts, applications, and tools. Perfect for professionals and students looking to understand AI and its practical applications.',
-      curriculum: [
-        'Introduction to AI and Machine Learning',
-        'Types of AI: Narrow, General, and Superintelligence',
-        'Real-world AI Applications Across Industries',
-        'Introduction to Prompt Engineering',
-        'Working with ChatGPT, Claude, and Gemini',
-        'AI Ethics and Responsible AI Use',
-        'Building Your First AI Assistant',
-        'Capstone Project: AI Solution for a Business Problem'
-      ],
-      learningOutcomes: [
-        'Understand core AI concepts and terminology',
-        'Use popular AI tools effectively',
-        'Identify AI opportunities in your field',
-        'Build simple AI-powered applications',
-        'Make informed decisions about AI adoption'
-      ],
-      targetAudience: [
-        'Business professionals',
-        'Students and graduates',
-        'Entrepreneurs',
-        'Educators',
-        'Anyone curious about AI'
-      ],
-      prerequisites: 'No prior AI knowledge required. Basic computer literacy recommended.'
-    },
-    {
-      id: 'data-analysis',
-      title: 'Data Analysis & Visualization',
-      category: 'Data Science',
-      duration: '8 Weeks',
-      format: 'Virtual',
-      level: 'Intermediate',
-      price: '₦200,000',
-      description: 'Master the art of turning raw data into actionable insights. Learn industry-standard tools and techniques for data analysis, visualization, and storytelling.',
+      level: 'Beginner to Intermediate',
+      description: 'Tailored data analysis training for government employees. Learn to collect, analyze, and present data for policy-making and reporting.',
       curriculum: [
         'Introduction to Data Analysis',
-        'Excel Advanced Features for Data Analysis',
-        'SQL for Data Querying',
-        'Python for Data Analysis (Pandas)',
-        'Data Cleaning and Preparation',
+        'Data Collection and Management',
+        'Excel for Government Reporting',
+        'Introduction to Power BI',
+        'Data Visualization for Policy',
         'Statistical Analysis Fundamentals',
-        'Data Visualization with Tableau/Power BI',
-        'Creating Data Dashboards',
-        'Data Storytelling Techniques',
-        'Capstone Project: Real-world Data Analysis'
+        'Report Writing and Presentation',
+        'Case Studies in Government Data'
       ],
       learningOutcomes: [
-        'Clean and prepare raw data for analysis',
-        'Write SQL queries to extract insights',
-        'Create compelling data visualizations',
-        'Build interactive dashboards',
-        'Present data-driven recommendations'
+        'Analyze government data effectively',
+        'Create policy-reports with data',
+        'Use data for decision-making',
+        'Improve service delivery',
+        'Meet reporting standards'
       ],
       targetAudience: [
-        'Aspiring data analysts',
-        'Business analysts',
-        'Marketing professionals',
-        'Finance professionals',
-        'Researchers'
+        'Government administrators',
+        'Policy analysts',
+        'Planning officers',
+        'Statisticians',
+        'Monitoring & evaluation officers'
       ],
-      prerequisites: 'Basic computer skills. Familiarity with spreadsheets helpful but not required.'
+      prerequisites: 'Basic computer literacy required.'
     },
     {
-      id: 'digital-literacy',
-      title: 'Digital Literacy Program',
-      category: 'Digital Skills',
-      duration: '4 Weeks',
-      format: 'Virtual + In-person',
-      level: 'Beginner',
-      price: '₦80,000',
-      description: 'Essential digital skills for the modern workplace. This program covers everything from basic computer use to professional digital communication and collaboration tools.',
-      curriculum: [
-        'Computer Basics and File Management',
-        'Internet Navigation and Online Safety',
-        'Email and Professional Communication',
-        'Microsoft Office Suite (Word, Excel, PowerPoint)',
-        'Google Workspace (Docs, Sheets, Drive)',
-        'Online Collaboration Tools (Zoom, Slack, Teams)',
-        'Social Media for Professionals',
-        'Digital Security and Privacy',
-        'Remote Work Best Practices',
-        'Final Assessment: Digital Workplace Simulation'
-      ],
-      learningOutcomes: [
-        'Navigate computers and software confidently',
-        'Use productivity tools effectively',
-        'Communicate professionally online',
-        'Protect personal and organizational data',
-        'Work efficiently in remote environments'
-      ],
-      targetAudience: [
-        'Job seekers',
-        'Recent graduates',
-        'Career changers',
-        'Small business owners',
-        'Adults new to technology'
-      ],
-      prerequisites: 'No prior experience required. Suitable for absolute beginners.'
-    },
-    {
-      id: 'prompt-engineering',
-      title: 'Advanced Prompt Engineering',
+      id: 'ai-mastery-students',
+      title: 'AI Mastery for Students',
       category: 'Artificial Intelligence',
-      duration: '4 Weeks',
+      duration: '6 Weeks',
       format: 'Virtual',
-      level: 'Intermediate',
-      price: '₦120,000',
-      description: 'Master the art of communicating with AI. Learn advanced techniques to get accurate, creative, and valuable outputs from large language models.',
+      level: 'Beginner',
+      description: 'Empower students with AI skills for academic success and future careers. Learn to use AI for research, studying, projects, and exam preparation.',
       curriculum: [
-        'Understanding How LLMs Work',
-        'Basic Prompt Structures',
-        'Advanced Prompting Techniques (Chain-of-Thought, Tree-of-Thoughts)',
-        'Role-Based Prompting',
-        'Few-Shot and Zero-Shot Learning',
-        'Prompt Chaining and Workflows',
-        'AI Persona Development',
-        'Evaluating AI Outputs',
-        'Ethical Prompting and Bias Mitigation',
-        'Real-world Applications: Content, Code, Analysis'
+        'Introduction to AI and Its Applications',
+        'Using ChatGPT for Academic Research',
+        'AI for Essay Writing and Editing',
+        'AI-Powered Study Techniques',
+        'Creating Presentations with AI',
+        'AI for Coding and Math Help',
+        'Ethical AI Use in Academics',
+        'Building Your First AI Project'
       ],
       learningOutcomes: [
-        'Craft effective prompts for any task',
-        'Get consistent, high-quality AI outputs',
-        'Build AI-powered workflows',
-        'Reduce hallucination and errors',
-        'Create AI assistants for specific roles'
+        'Use AI for research and studying',
+        'Improve grades with AI assistance',
+        'Save time on assignments',
+        'Build AI-powered projects',
+        'Prepare for AI-driven job market'
       ],
       targetAudience: [
-        'Content creators',
-        'Developers',
-        'Business professionals',
-        'Researchers',
-        'AI enthusiasts'
+        'Secondary school students',
+        'University undergraduates',
+        'Postgraduate students',
+        'Research assistants',
+        'Young entrepreneurs'
       ],
-      prerequisites: 'Basic understanding of AI tools like ChatGPT recommended.'
+      prerequisites: 'No prior AI knowledge required.'
     },
     {
-      id: 'corporate-training',
-      title: 'Corporate AI Training',
-      category: 'Corporate',
-      duration: 'Custom',
-      format: 'In-person or Virtual',
-      level: 'Custom',
-      price: 'Custom Quote',
-      description: 'Tailored AI training programs for organizations. We design custom curricula based on your team\'s needs, industry, and AI maturity level.',
+      id: 'ai-mastery-professionals',
+      title: 'AI Mastery for Office Professionals',
+      category: 'Artificial Intelligence',
+      duration: '5 Weeks',
+      format: 'Virtual + In-person',
+      level: 'Beginner to Intermediate',
+      description: 'Transform your workplace productivity with AI. Learn to automate tasks, generate content, analyze data, and make smarter decisions using AI tools.',
       curriculum: [
-        'Customized based on organization needs',
-        'Industry-specific AI applications',
-        'Team workshops and hands-on sessions',
-        'AI strategy development',
-        'Change management support',
-        'Post-training implementation guidance'
+        'AI Fundamentals for Professionals',
+        'ChatGPT for Business Communication',
+        'AI for Report Writing and Summaries',
+        'AI-Powered Data Analysis',
+        'Automating Repetitive Tasks',
+        'AI for Meeting Notes and Action Items',
+        'Ethical AI Use in Business',
+        'Building Custom AI Assistants'
       ],
       learningOutcomes: [
-        'Custom outcomes based on organizational goals',
-        'Team-wide AI literacy',
-        'Practical AI implementation skills',
-        'Strategic AI roadmap',
-        'Measurable productivity improvements'
+        'Save 10+ hours weekly with AI',
+        'Generate professional content quickly',
+        'Automate administrative tasks',
+        'Make data-driven decisions',
+        'Stay ahead of AI trends'
       ],
       targetAudience: [
-        'Corporate teams',
-        'Government agencies',
-        'Non-profit organizations',
-        'Educational institutions',
-        'Small and medium enterprises'
+        'Office managers',
+        'Executive assistants',
+        'Business analysts',
+        'HR professionals',
+        'Marketing officers'
       ],
-      prerequisites: 'Varies based on program customization.'
+      prerequisites: 'Basic computer skills required.'
     },
     {
-      id: 'web-development',
-      title: 'Modern Web Development',
+      id: 'web-app-ai',
+      title: 'Web and App Development with AI',
       category: 'Development',
-      duration: '12 Weeks',
+      duration: '10 Weeks',
       format: 'Virtual',
       level: 'Beginner to Intermediate',
-      price: '₦250,000',
-      description: 'Learn to build modern, responsive websites and web applications. Master HTML, CSS, JavaScript, and modern frameworks.',
+      description: 'Learn to build modern websites and mobile apps using AI-powered development tools. Build real projects with AI assistance.',
       curriculum: [
-        'HTML5: Structure and Semantics',
-        'CSS3: Styling and Layouts (Flexbox, Grid)',
-        'Responsive Web Design',
-        'JavaScript Fundamentals',
-        'DOM Manipulation',
+        'HTML, CSS, and JavaScript Fundamentals',
+        'Building Websites with AI Assistants',
         'React.js Basics',
-        'Version Control with Git',
-        'Web Performance Optimization',
-        'Deployment and Hosting',
-        'Portfolio Project'
+        'Mobile App Development with React Native',
+        'Using AI for Code Generation',
+        'Debugging with AI Tools',
+        'Database Integration',
+        'Deploying to Production'
       ],
       learningOutcomes: [
-        'Build responsive websites from scratch',
-        'Create interactive web applications',
-        'Use modern development tools',
-        'Deploy websites to production',
-        'Build a professional portfolio'
+        'Build responsive websites',
+        'Create mobile apps',
+        'Use AI to speed up coding',
+        'Debug code efficiently',
+        'Launch your own projects'
       ],
       targetAudience: [
-        'Aspiring web developers',
+        'Aspiring developers',
         'Career changers',
         'Entrepreneurs',
         'Designers wanting to code',
         'Students'
       ],
-      prerequisites: 'Basic computer skills. No coding experience required.'
+      prerequisites: 'No coding experience required. Basic computer literacy needed.'
+    },
+    {
+      id: 'fullstack-ai',
+      title: 'Full Stack Development with AI',
+      category: 'Development',
+      duration: '14 Weeks',
+      format: 'Virtual',
+      level: 'Intermediate',
+      description: 'Become a full-stack developer with AI-powered development. Master frontend, backend, databases, and deployment using modern tools and AI assistance.',
+      curriculum: [
+        'Advanced JavaScript and TypeScript',
+        'React and Next.js Frameworks',
+        'Backend Development with Node.js',
+        'Database Design (SQL and NoSQL)',
+        'API Development and Integration',
+        'AI-Assisted Development Workflows',
+        'Cloud Deployment (Vercel, AWS)',
+        'Full Stack Portfolio Project'
+      ],
+      learningOutcomes: [
+        'Build full-stack applications',
+        'Design and manage databases',
+        'Deploy to production',
+        'Use AI to accelerate development',
+        'Create a professional portfolio'
+      ],
+      targetAudience: [
+        'Junior developers upskilling',
+        'Computer science graduates',
+        'Tech entrepreneurs',
+        'Career advancers',
+        'Freelancers'
+      ],
+      prerequisites: 'Basic programming knowledge recommended.'
+    },
+    {
+      id: 'statistics-exam',
+      title: 'Statistics Exam Tutorials',
+      category: 'Exam Prep',
+      duration: '4 Weeks',
+      format: 'Virtual + In-person',
+      level: 'All Levels',
+      description: 'Intensive statistics exam preparation for students and professionals. Master statistical concepts, problem-solving, and exam techniques.',
+      curriculum: [
+        'Descriptive Statistics',
+        'Probability Theory',
+        'Inferential Statistics',
+        'Hypothesis Testing',
+        'Regression Analysis',
+        'Statistical Software (Excel/SPSS)',
+        'Past Exam Questions',
+        'Exam Strategy and Time Management'
+      ],
+      learningOutcomes: [
+        'Pass statistics exams with confidence',
+        'Solve complex problems quickly',
+        'Use statistical software effectively',
+        'Understand key concepts deeply',
+        'Improve exam scores'
+      ],
+      targetAudience: [
+        'University students',
+        'Exam candidates',
+        'Postgraduate applicants',
+        'Professional certification seekers',
+        'High school students'
+      ],
+      prerequisites: 'Basic mathematics knowledge required.'
+    },
+    {
+      id: 'digital-literacy-educators',
+      title: 'Digital Literacy for Teachers and Educators',
+      category: 'Education',
+      duration: '4 Weeks',
+      format: 'Virtual + In-person',
+      level: 'Beginner',
+      description: 'Empower educators with digital skills for modern classrooms. Learn to use technology, AI tools, and online platforms for effective teaching.',
+      curriculum: [
+        'Computer Basics for Educators',
+        'Microsoft Office for Teachers',
+        'Google Classroom and Workspace',
+        'AI Tools for Lesson Planning',
+        'Creating Digital Learning Materials',
+        'Online Assessment Tools',
+        'Student Engagement Techniques',
+        'Digital Safety and Ethics'
+      ],
+      learningOutcomes: [
+        'Integrate technology into teaching',
+        'Create engaging digital lessons',
+        'Use AI for lesson planning',
+        'Manage online classrooms',
+        'Improve student outcomes'
+      ],
+      targetAudience: [
+        'Primary and secondary teachers',
+        'University lecturers',
+        'Teacher trainers',
+        'Education administrators',
+        'Homeschool educators'
+      ],
+      prerequisites: 'No prior digital skills required.'
     }
   ];
 
@@ -256,25 +348,51 @@ export default function Training() {
     });
   };
 
+  // Function to send email notification (using mailto or a service)
+  const sendEmailNotification = async (formData: any, bookingType: string) => {
+    // Create email body
+    const emailBody = `
+Training Enrollment Details:
+
+Program: ${formData.programInterest}
+Booking Type: ${bookingType === 'individual' ? 'Individual' : 'Organization'}
+Full Name: ${formData.fullName}
+Email: ${formData.email}
+Phone: ${formData.phone}
+${bookingType === 'organization' ? `Organization: ${formData.organization}` : ''}
+Number of Participants: ${formData.participants}
+Additional Message: ${formData.message || 'None'}
+
+Please contact this person to confirm enrollment.
+    `.trim();
+
+    // Open default email client
+    window.location.href = `mailto:bbaitechofficial@gmail.com?subject=New Training Enrollment: ${formData.programInterest}&body=${encodeURIComponent(emailBody)}`;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
     try {
+      // Save to Supabase
       const { error } = await supabase
         .from('leads')
         .insert({
           full_name: formData.fullName,
           email: formData.email,
           phone: formData.phone,
-          company_name: formData.organization,
-          interest_area: `Training: ${formData.programInterest}`,
-          message: `Number of participants: ${formData.participants}\nAdditional info: ${formData.message}`,
+          company_name: bookingType === 'organization' ? formData.organization : null,
+          interest_area: `Training: ${formData.programInterest} (${bookingType === 'individual' ? 'Individual' : 'Organization'})`,
+          message: `Booking Type: ${bookingType}\nNumber of participants: ${formData.participants}\nAdditional info: ${formData.message}`,
           source: 'training_page',
           status: 'new'
         });
 
       if (error) throw error;
+
+      // Send email notification
+      await sendEmailNotification(formData, bookingType);
 
       setSubmitted(true);
       setShowEnrollForm(false);
@@ -291,10 +409,14 @@ export default function Training() {
       });
     } catch (error) {
       console.error('Error submitting form:', error);
-      alert('There was an error. Please try again or contact us directly.');
+      alert('There was an error. Please try again or contact us on WhatsApp.');
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const openWhatsApp = () => {
+    window.open('https://wa.me/2348130458020', '_blank');
   };
 
   return (
@@ -344,10 +466,10 @@ export default function Training() {
               textAlign: 'center',
             }}>
               {[
-                { number: '500+', label: 'Students Trained' },
-                { number: '15+', label: 'Corporate Clients' },
-                { number: '95%', label: 'Satisfaction Rate' },
-                { number: '6', label: 'Active Programs' },
+                { number: '100+', label: 'Students Trained' },
+                { number: '3+', label: 'Corporate Clients' },
+                { number: '98%', label: 'Satisfaction Rate' },
+                { number: '9', label: 'Active Programs' },
               ].map((stat, idx) => (
                 <div key={idx}>
                   <div style={{
@@ -431,6 +553,7 @@ export default function Training() {
                       marginBottom: '1rem',
                       fontSize: '0.8rem',
                       color: 'var(--gray-500)',
+                      flexWrap: 'wrap',
                     }}>
                       <span>⏱️ {program.duration}</span>
                       <span>📹 {program.format}</span>
@@ -455,11 +578,11 @@ export default function Training() {
                       borderTop: '1px solid var(--gray-200)',
                     }}>
                       <span style={{
-                        fontSize: '1.25rem',
-                        fontWeight: '600',
+                        fontSize: '0.9rem',
+                        fontWeight: '500',
                         color: 'var(--gold)',
                       }}>
-                        {program.price}
+                        Custom Pricing
                       </span>
                       <button 
                         onClick={() => handleEnrollClick(program)}
@@ -476,82 +599,46 @@ export default function Training() {
           </div>
         </section>
 
-        {/* Why Choose Us Section */}
+        {/* Booking Type Section */}
         <section style={{
           backgroundColor: 'var(--gray-50)',
-          padding: '4rem 0',
+          padding: '3rem 0',
         }}>
           <div className="container">
-            <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+            <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
               <h2 style={{
-                fontSize: '2rem',
+                fontSize: '1.75rem',
                 fontWeight: '400',
                 fontFamily: 'var(--font-serif)',
-                marginBottom: '1rem',
+                marginBottom: '0.5rem',
               }}>
-                Why Train <span className="gold-italic">With Us</span>
+                Book as <span className="gold-italic">Individual</span> or{" "}
+                <span className="gold-italic">Organization</span>
               </h2>
-              <div style={{
-                width: '60px',
-                height: '2px',
-                backgroundColor: 'var(--gold)',
-                margin: '0 auto',
-              }} />
+              <p style={{ color: 'var(--gray-600)' }}>
+                Flexible training options to suit your needs
+              </p>
             </div>
-
-            <div className="grid grid-4" style={{ gap: '2rem' }}>
-              {[
-                {
-                  icon: '👨‍🏫',
-                  title: 'Expert Instructors',
-                  description: 'Learn from industry professionals with years of practical experience.'
-                },
-                {
-                  icon: '💻',
-                  title: 'Hands-on Learning',
-                  description: 'Real-world projects and practical exercises, not just theory.'
-                },
-                {
-                  icon: '🎓',
-                  title: 'Industry Certification',
-                  description: 'Earn recognized certificates upon program completion.'
-                },
-                {
-                  icon: '🤝',
-                  title: 'Career Support',
-                  description: 'Job placement assistance and networking opportunities.'
-                },
-                {
-                  icon: '📱',
-                  title: 'Flexible Learning',
-                  description: 'Virtual and in-person options to suit your schedule.'
-                },
-                {
-                  icon: '💰',
-                  title: 'Affordable Pricing',
-                  description: 'Quality education at competitive rates with payment plans.'
-                },
-                {
-                  icon: '🌍',
-                  title: 'Global Community',
-                  description: 'Join a network of alumni across Africa and beyond.'
-                },
-                {
-                  icon: '🔄',
-                  title: 'Lifetime Access',
-                  description: 'Access course materials even after program completion.'
-                }
-              ].map((item, idx) => (
-                <div key={idx} style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>{item.icon}</div>
-                  <h4 style={{ fontWeight: '500', marginBottom: '0.25rem', fontSize: '0.9rem' }}>
-                    {item.title}
-                  </h4>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--gray-600)' }}>
-                    {item.description}
-                  </p>
-                </div>
-              ))}
+            <div style={{
+              display: 'flex',
+              justifyContent: 'center',
+              gap: '2rem',
+              flexWrap: 'wrap',
+            }}>
+              <div className="card" style={{ textAlign: 'center', maxWidth: '300px' }}>
+                <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>👤</div>
+                <h3>Individual Booking</h3>
+                <p style={{ fontSize: '0.9rem', color: 'var(--gray-600)' }}>
+                  Perfect for students and professionals looking to upskill personally
+                </p>
+              </div>
+              <div className="card" style={{ textAlign: 'center', maxWidth: '300px' }}>
+                <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>🏢</div>
+                <h3>Organization Booking</h3>
+                <p style={{ fontSize: '0.9rem', color: 'var(--gray-600)' }}>
+                  Group discounts available for teams and corporate clients
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -597,6 +684,51 @@ export default function Training() {
                     }}
                   >
                     ✕
+                  </button>
+                </div>
+
+                {/* Booking Type Toggle */}
+                <div style={{
+                  display: 'flex',
+                  gap: '1rem',
+                  marginBottom: '1.5rem',
+                  backgroundColor: 'var(--gray-100)',
+                  padding: '0.5rem',
+                  borderRadius: '8px',
+                }}>
+                  <button
+                    type="button"
+                    onClick={() => setBookingType('individual')}
+                    style={{
+                      flex: 1,
+                      padding: '0.5rem',
+                      backgroundColor: bookingType === 'individual' ? 'var(--gold)' : 'transparent',
+                      color: bookingType === 'individual' ? 'var(--charcoal)' : 'var(--gray-600)',
+                      border: 'none',
+                      borderRadius: '6px',
+                      cursor: 'pointer',
+                      fontWeight: '500',
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    👤 Book as Individual
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBookingType('organization')}
+                    style={{
+                      flex: 1,
+                      padding: '0.5rem',
+                      backgroundColor: bookingType === 'organization' ? 'var(--gold)' : 'transparent',
+                      color: bookingType === 'organization' ? 'var(--charcoal)' : 'var(--gray-600)',
+                      border: 'none',
+                      borderRadius: '6px',
+                      cursor: 'pointer',
+                      fontWeight: '500',
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    🏢 Book as Organization
                   </button>
                 </div>
 
@@ -679,30 +811,33 @@ export default function Training() {
                     />
                   </div>
 
-                  <div style={{ marginBottom: '1rem' }}>
-                    <label htmlFor="organization" style={{
-                      display: 'block',
-                      fontSize: '0.875rem',
-                      fontWeight: '500',
-                      marginBottom: '0.5rem',
-                    }}>
-                      Organization/School (Optional)
-                    </label>
-                    <input
-                      type="text"
-                      id="organization"
-                      name="organization"
-                      value={formData.organization}
-                      onChange={handleInputChange}
-                      style={{
-                        width: '100%',
-                        padding: '0.75rem',
-                        border: '1px solid var(--gray-300)',
-                        borderRadius: '8px',
-                        fontSize: '1rem',
-                      }}
-                    />
-                  </div>
+                  {bookingType === 'organization' && (
+                    <div style={{ marginBottom: '1rem' }}>
+                      <label htmlFor="organization" style={{
+                        display: 'block',
+                        fontSize: '0.875rem',
+                        fontWeight: '500',
+                        marginBottom: '0.5rem',
+                      }}>
+                        Organization Name *
+                      </label>
+                      <input
+                        type="text"
+                        id="organization"
+                        name="organization"
+                        value={formData.organization}
+                        onChange={handleInputChange}
+                        required
+                        style={{
+                          width: '100%',
+                          padding: '0.75rem',
+                          border: '1px solid var(--gray-300)',
+                          borderRadius: '8px',
+                          fontSize: '1rem',
+                        }}
+                      />
+                    </div>
+                  )}
 
                   <div style={{ marginBottom: '1rem' }}>
                     <label htmlFor="participants" style={{
@@ -731,6 +866,8 @@ export default function Training() {
                         <option key={num} value={num}>{num}</option>
                       ))}
                       <option value="10+">10+</option>
+                      <option value="20+">20+</option>
+                      <option value="50+">50+</option>
                     </select>
                   </div>
 
@@ -741,7 +878,7 @@ export default function Training() {
                       fontWeight: '500',
                       marginBottom: '0.5rem',
                     }}>
-                      Additional Information
+                      Additional Information / Questions
                     </label>
                     <textarea
                       id="message"
@@ -761,24 +898,47 @@ export default function Training() {
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    style={{
-                      width: '100%',
-                      backgroundColor: 'var(--gold)',
-                      color: 'var(--charcoal)',
-                      padding: '0.875rem',
-                      border: 'none',
-                      borderRadius: '8px',
-                      fontSize: '1rem',
-                      fontWeight: '600',
-                      cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                      opacity: isSubmitting ? 0.7 : 1,
-                    }}
-                  >
-                    {isSubmitting ? 'Submitting...' : 'Submit Enrollment →'}
-                  </button>
+                  <div style={{ display: 'flex', gap: '1rem', marginBottom: '1rem' }}>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      style={{
+                        flex: 2,
+                        backgroundColor: 'var(--gold)',
+                        color: 'var(--charcoal)',
+                        padding: '0.875rem',
+                        border: 'none',
+                        borderRadius: '8px',
+                        fontSize: '1rem',
+                        fontWeight: '600',
+                        cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                        opacity: isSubmitting ? 0.7 : 1,
+                      }}
+                    >
+                      {isSubmitting ? 'Submitting...' : 'Submit Enrollment →'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={openWhatsApp}
+                      style={{
+                        flex: 1,
+                        backgroundColor: '#25D366',
+                        color: 'white',
+                        padding: '0.875rem',
+                        border: 'none',
+                        borderRadius: '8px',
+                        fontSize: '1rem',
+                        fontWeight: '600',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '0.5rem',
+                      }}
+                    >
+                      💬 WhatsApp
+                    </button>
+                  </div>
 
                   <p style={{
                     fontSize: '0.7rem',
@@ -786,7 +946,7 @@ export default function Training() {
                     textAlign: 'center',
                     marginTop: '1rem',
                   }}>
-                    We'll contact you within 24 hours to confirm your enrollment
+                    By submitting, you'll receive a confirmation email. We'll contact you with pricing details.
                   </p>
                 </form>
               </div>
@@ -808,44 +968,52 @@ export default function Training() {
             zIndex: 1000,
             animation: 'slideIn 0.3s ease',
           }}>
-            ✓ Enrollment submitted! We'll contact you shortly.
+            ✓ Enrollment submitted! Check your email for confirmation.
           </div>
         )}
 
-        {/* Corporate Training CTA */}
+        {/* Chat with Us CTA */}
         <section style={{
           backgroundColor: 'var(--gold)',
-          padding: '4rem 0',
+          padding: '3rem 0',
           textAlign: 'center',
         }}>
           <div className="container">
             <h2 style={{
-              fontSize: '2rem',
+              fontSize: '1.75rem',
               fontWeight: '400',
               fontFamily: 'var(--font-serif)',
               color: 'var(--charcoal)',
               marginBottom: '1rem',
             }}>
-              Need <span style={{ fontStyle: 'italic' }}>Custom Training</span> for Your Team?
+              Have Questions? <span style={{ fontStyle: 'italic' }}>Chat with Us</span>
             </h2>
             <p style={{
-              fontSize: '1.1rem',
+              fontSize: '1rem',
               color: 'var(--charcoal)',
-              maxWidth: '600px',
+              maxWidth: '500px',
               margin: '0 auto 1.5rem',
-              opacity: 0.9,
             }}>
-              We design tailored programs for organizations of all sizes.
+              Get instant answers about our training programs and pricing.
             </p>
-            <Link to="/contact">
-              <button className="btn btn-secondary" style={{
-                backgroundColor: 'var(--charcoal)',
+            <button
+              onClick={openWhatsApp}
+              style={{
+                backgroundColor: '#25D366',
                 color: 'white',
+                padding: '0.875rem 2rem',
                 border: 'none',
-              }}>
-                Request Custom Training →
-              </button>
-            </Link>
+                borderRadius: '8px',
+                fontSize: '1rem',
+                fontWeight: '600',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+              }}
+            >
+              💬 Chat on WhatsApp
+            </button>
           </div>
         </section>
       </main>
@@ -860,6 +1028,12 @@ export default function Training() {
           to {
             transform: translateX(0);
             opacity: 1;
+          }
+        }
+        
+        @media (max-width: 768px) {
+          .grid-3 {
+            grid-template-columns: 1fr !important;
           }
         }
       `}</style>
