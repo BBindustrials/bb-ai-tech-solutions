@@ -36,3 +36,5 @@ coverage/
 # Misc
 *.tmp
 .cache/
+.vercel
+.env*
