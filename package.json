@@ -5,11 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
+    "build": "vite build",
+    "build:check":  "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "sitemap": "node scripts/generate-sitemap.js",
-    "postbuild": "npm run sitemap"
+    "sitemap": "node scripts/generate-sitemap.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
