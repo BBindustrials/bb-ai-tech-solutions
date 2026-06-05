@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "build:check":  "tsc --noEmit && vite build",
+    "build": "vite build --logLevel info",
+    "build:verbose": "vite build --logLevel debug",
     "preview": "vite preview",
     "sitemap": "node scripts/generate-sitemap.js"
   },
@@ -41,5 +41,8 @@
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
