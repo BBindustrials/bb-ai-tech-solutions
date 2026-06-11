@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     // Cast options to any to satisfy TypeScript when plugin types differ
     Sitemap({
-      hostname: 'https://bbaitechsolutions.com',
+      hostname: 'https://bbaitech.com',
       // Add all your routes here
       routes: [
         '/',

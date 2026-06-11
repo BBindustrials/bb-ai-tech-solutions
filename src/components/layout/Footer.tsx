@@ -124,8 +124,8 @@ export default function Footer() {
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               <li style={{ marginBottom: '0.75rem', fontSize: '0.875rem', fontFamily: 'var(--font-serif)' }}>
-                <a href="mailto:bbaitechofficial@gmail.com" style={{ color: 'var(--gray-400)', textDecoration: 'none', transition: 'color 0.2s ease' }}>
-                  📧 bbaitechofficial@gmail.com
+                <a href="mailto:info@bbaitech.com" style={{ color: 'var(--gray-400)', textDecoration: 'none', transition: 'color 0.2s ease' }}>
+                  📧 info@bbaitech.com
                 </a>
               </li>
               <li style={{ marginBottom: '0.75rem', fontSize: '0.875rem', fontFamily: 'var(--font-serif)' }}>

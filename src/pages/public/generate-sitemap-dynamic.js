@@ -76,7 +76,7 @@ async function generateSitemap() {
     console.log(`Generating sitemap with ${allRoutes.length} URLs...`)
     
     const sitemapStream = new SitemapStream({
-      hostname: 'https://bbaitechsolutions.com', // Replace with your actual domain
+      hostname: 'https://bbaitech.com', // Replace with your actual domain
     })
     
     const pipeline = Readable.from(allRoutes).pipe(sitemapStream)

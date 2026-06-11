@@ -2,7 +2,7 @@ import { writeFileSync } from 'fs'
 import { join } from 'path'
 
 // Your website domain - replace with your actual domain
-const DOMAIN = 'https://bbaitechsolutions.com'
+const DOMAIN = 'https://bbaitech.com'
 
 // Define all your routes
 const routes = [

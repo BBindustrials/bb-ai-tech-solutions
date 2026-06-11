@@ -527,7 +527,7 @@ export default function Hackathon2026() {
                 <h3 style={{ marginBottom: '1rem' }}>📧 For Registration & Participation</h3>
                 <p><strong>BB AI Tech Solutions</strong></p>
                 <p>📞 <a href="tel:+2348130458020">+234 813 045 8020</a></p>
-                <p>📧 <a href="mailto:bbaitechofficial@gmail.com">bbaitechofficial@gmail.com</a></p>
+                <p>📧 <a href="mailto:bright@bbaitech.com">bright@bbaitech.com</a></p>
                 <hr style={{ margin: '1rem 0' }} />
                 <p><strong>NIIT Owerri</strong></p>
                 <p>📞 <a href="tel:+2348162216532">+234 816 221 6532</a></p>
