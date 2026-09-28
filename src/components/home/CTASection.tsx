@@ -1,40 +1,36 @@
 import { Link } from 'react-router-dom';
+import './CTASection.css';
 
 export default function CTASection() {
   return (
-    <section style={{
-      backgroundColor: 'var(--charcoal)',
-      padding: '5rem 0',
-      textAlign: 'center',
-    }}>
-      <div className="container">
-        <h2 style={{
-          fontSize: '2.5rem',
-          color: 'white',
-          marginBottom: '1rem',
-        }}>
-          Ready to Transform Your Organization with AI?
+    <section className="final-cta">
+      {/* Soft animated gradient behind everything */}
+      <div className="final-cta-bg" aria-hidden="true" />
+
+      {/* Floating blobs for depth (matching Hero/Products/Services) */}
+      <div className="final-cta-blob final-cta-blob--1" aria-hidden="true" />
+      <div className="final-cta-blob final-cta-blob--2" aria-hidden="true" />
+
+      <div className="final-cta-content">
+        <h2 className="final-cta-title">
+          This is what{' '}
+          <span className="final-cta-accent">ready</span> feels like.
         </h2>
-        <p style={{
-          fontSize: '1.125rem',
-          color: 'var(--gray-400)',
-          maxWidth: '600px',
-          margin: '0 auto 2rem',
-        }}>
-          Join leading schools, businesses, and healthcare institutions leveraging our AI solutions
+
+        <p className="final-cta-subtitle">
+          Let&rsquo;s build the AI solution your school, business, or
+          institution deserves.
         </p>
-        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link to="/request-demo">
-            <button className="btn btn-primary" style={{ fontSize: '1.125rem', padding: '1rem 2rem' }}>
-              Request a Demo →
-            </button>
-          </Link>
-          <Link to="/contact">
-            <button className="btn btn-outline" style={{ fontSize: '1.125rem', padding: '1rem 2rem' }}>
-              Contact Sales
-            </button>
+
+        <div className="final-cta-actions">
+          <Link to="/request-demo" className="final-cta-btn">
+            Get Started
           </Link>
         </div>
+
+        <span className="final-cta-note">
+          No credit card required · Free consultation
+        </span>
       </div>
     </section>
   );

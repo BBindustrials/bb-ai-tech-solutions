@@ -8,7 +8,8 @@
     "build": "vite build --logLevel info",
     "build:verbose": "vite build --logLevel debug",
     "preview": "vite preview",
-    "sitemap": "node scripts/generate-sitemap.js"
+    "sitemap": "node scripts/generate-sitemap.js",
+    "capture-services": "node scripts/capture-services.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
@@ -36,6 +37,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
+    "puppeteer": "^25.12.0",
     "sass": "^1.100.0",
     "sitemap": "^9.0.1",
     "typescript": "~6.0.2",

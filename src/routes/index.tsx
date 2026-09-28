@@ -4,6 +4,7 @@ import AdminDashboard from '../pages/admin/Dashboard';
 import { ProtectedRoute } from '../components/common/ProtectedRoute';
 import TaiwoBrightAjayi from '../pages/public/TaiwoBrightAjayi';
 import Hackathon2026 from '../pages/public/Hackathon2026';
+import FounderPortfolio from '../pages/public/FounderPortfolio';
 
 // Public pages
 import Home from '../pages/public/Home';
@@ -30,6 +31,10 @@ export const router = createBrowserRouter([
   {
     path: '/taiwo-bright-ajayi',
     element: <TaiwoBrightAjayi />,
+  },
+  {
+    path: '/founder-portfolio',
+    element: <FounderPortfolio />,
   },
   {
     path: '/hackathon-2026',

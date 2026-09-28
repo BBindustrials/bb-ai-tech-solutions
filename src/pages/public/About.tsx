@@ -1,6 +1,7 @@
 import Navigation from '../../components/layout/Navigation';
 import Footer from '../../components/layout/Footer';
 import { Link } from 'react-router-dom';
+import './About.css';
 
 // Import team images
 import taiwoImage from '../../assets/team/taiwo.png';
@@ -14,184 +15,163 @@ export default function About() {
       name: 'Ajayi Taiwo Bright',
       role: 'Founder, Product Engineer',
       image: taiwoImage,
-      bio: 'AI application developer and educator leading product innovation at BB AI Tech Solutions.'
+      bio: 'AI application developer and educator leading product innovation at BB AI Tech Solutions.',
     },
     {
       name: 'Ajayi Kehinde Best',
       role: 'Education Content Associate',
       image: kehindeImage,
-      bio: 'Curriculum development specialist creating engaging educational content for AI literacy programs.'
+      bio: 'Curriculum development specialist creating engaging educational content for AI literacy programs.',
     },
     {
       name: 'Akanji Pelumi',
       role: 'Digital Content & Media Support',
       image: pelumiImage,
-      bio: 'Creative content producer managing digital media and visual storytelling.'
+      bio: 'Creative content producer managing digital media and visual storytelling.',
     },
     {
       name: 'Adegbola Blessing',
       role: 'Community & Social Media Manager',
       image: blessingImage,
-      bio: 'Community builder and social media strategist driving engagement and brand presence.'
-    }
+      bio: 'Community builder and social media strategist driving engagement and brand presence.',
+    },
   ];
 
   return (
     <>
       <Navigation />
+
       <main>
-        {/* Hero Section */}
-        <section style={{
-          backgroundColor: 'var(--charcoal)',
-          color: 'white',
-          padding: '4rem 0',
-          textAlign: 'center',
-        }}>
-          <div className="container">
-            <h1 style={{
-              fontSize: '3rem',
-              fontWeight: '400',
-              fontFamily: 'var(--font-serif)',
-              marginBottom: '1rem',
-            }}>
-              About <span className="gold-italic">BB AI Tech Solutions</span>
+        {/* ============ HERO ============ */}
+        <section className="about-hero">
+          <div className="about-hero-bg" aria-hidden="true" />
+          <div className="about-hero-blob about-hero-blob--1" aria-hidden="true" />
+          <div className="about-hero-blob about-hero-blob--2" aria-hidden="true" />
+
+          <div className="container about-hero-content">
+            <div className="about-eyebrow">
+              <span className="about-eyebrow-dot" />
+              About BB AI Tech Solutions
+            </div>
+
+            <h1 className="about-hero-title">
+              Building <span className="gold-italic">reliable AI</span> for
+              Africa&rsquo;s schools, businesses &amp; institutions.
             </h1>
-            <p style={{
-              fontSize: '1.25rem',
-              color: 'var(--gray-300)',
-              maxWidth: '700px',
-              margin: '0 auto',
-              fontFamily: 'var(--font-serif)',
-              fontStyle: 'italic',
-            }}>
-              Building Reliable AI Technology Solutions for Schools, Businesses & Rehabilitation Centres
+
+            <p className="about-hero-subtitle">
+              We design and ship production-ready AI systems that solve real
+              problems &mdash; from exams and admissions to personalised
+              learning and industry automation.
             </p>
           </div>
         </section>
 
-        {/* Company Story Section */}
-        <section className="section">
+        {/* ============ OUR STORY ============ */}
+        <section className="section about-story">
           <div className="container">
-            <div style={{
-              maxWidth: '800px',
-              margin: '0 auto',
-              textAlign: 'center',
-              marginBottom: '3rem',
-            }}>
-              <h2 style={{
-                fontSize: '2rem',
-                fontWeight: '400',
-                fontFamily: 'var(--font-serif)',
-                marginBottom: '1rem',
-              }}>
+            <div className="about-section-head">
+              <h2>
                 Our <span className="gold-italic">Story</span>
               </h2>
-              <div style={{
-                width: '60px',
-                height: '2px',
-                backgroundColor: 'var(--gold)',
-                margin: '0 auto 1.5rem',
-              }} />
+              <div className="about-rule" />
             </div>
 
-            <div style={{
-              maxWidth: '800px',
-              margin: '0 auto',
-            }}>
-              <p style={{
-                fontSize: '1.1rem',
-                lineHeight: 1.8,
-                marginBottom: '1.5rem',
-                fontFamily: 'var(--font-serif)',
-              }}>
-                BB AI Tech Solutions was founded with a singular vision: to make <span className="gold-italic">artificial intelligence accessible, practical, and transformative</span> for African institutions. We recognized that while AI was revolutionizing industries globally, many schools, businesses, and healthcare facilities in Nigeria lacked the tools and expertise to leverage this technology.
+            <div className="about-story-body">
+              <p>
+                BB AI Tech Solutions was founded with a singular vision: to
+                make{' '}
+                <span className="gold-italic">
+                  artificial intelligence accessible, practical, and
+                  transformative
+                </span>{' '}
+                for African institutions. We recognised that while AI was
+                revolutionising industries globally, many schools, businesses,
+                and healthcare facilities in Nigeria lacked the tools and
+                expertise to leverage this technology.
               </p>
-              <p style={{
-                fontSize: '1.1rem',
-                lineHeight: 1.8,
-                marginBottom: '1.5rem',
-                fontFamily: 'var(--font-serif)',
-              }}>
-                Our name — <span className="gold-italic">BB AI Tech Solutions</span> — reflects our commitment to Building Brilliance through Artificial Intelligence. We don't just develop technology; we build solutions that address real challenges: exam anxiety, manual grading stress, personalized learning for students with disabilities, and healthcare monitoring for TB survivors.
+
+              <p>
+                Our name &mdash;{' '}
+                <span className="gold-italic">BB AI Tech Solutions</span>{' '}
+                &mdash; reflects our commitment to <em>Building Brilliance</em>{' '}
+                through Artificial Intelligence. We don&rsquo;t just develop
+                technology; we build solutions that address real challenges:
+                exam anxiety, manual grading stress, personalised learning for
+                students with disabilities, and healthcare monitoring for TB
+                survivors.
               </p>
-              <p style={{
-                fontSize: '1.1rem',
-                lineHeight: 1.8,
-                marginBottom: '1.5rem',
-                fontFamily: 'var(--font-serif)',
-              }}>
-                Today, we stand at the intersection of <span className="gold-italic">innovation and impact</span>, serving educational institutions, businesses, and healthcare providers across Nigeria. Our flagship product, BB EDTECH AI, is already transforming how students prepare for high-stakes examinations.
+
+              <p>
+                Today, we stand at the intersection of{' '}
+                <span className="gold-italic">innovation and impact</span>,
+                serving institutions across Nigeria. We build two things:
+                our <strong>own AI products</strong> &mdash;{' '}
+                <strong>JustCBT AI</strong> and <strong>Teach IDD</strong>{' '}
+                &mdash; and <strong>custom client platforms</strong> like{' '}
+                <strong>BroadOak Schools</strong> and <strong>iQuire</strong>,
+                delivered end-to-end for partner institutions.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Mission & Vision Section */}
-        <section style={{
-          backgroundColor: 'var(--gray-50)',
-          padding: '4rem 0',
-        }}>
+        {/* ============ MISSION & VISION ============ */}
+        <section className="section about-mv">
           <div className="container">
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '3rem',
-            }}>
-              <div style={{
-                textAlign: 'center',
-                padding: '2rem',
-              }}>
-                <div style={{
-                  fontSize: '3rem',
-                  marginBottom: '1rem',
-                }}>
-                  🎯
+            <div className="about-mv-grid">
+              <div className="about-mv-card">
+                <div className="about-mv-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28">
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="6"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                    />
+                    <circle cx="12" cy="12" r="2" fill="currentColor" />
+                  </svg>
                 </div>
-                <h3 style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '400',
-                  fontFamily: 'var(--font-serif)',
-                  marginBottom: '1rem',
-                }}>
+                <h3>
                   Our <span className="gold-italic">Mission</span>
                 </h3>
-                <p style={{
-                  fontSize: '1rem',
-                  lineHeight: 1.7,
-                  color: 'var(--gray-600)',
-                  fontFamily: 'var(--font-serif)',
-                }}>
-                  To leverage artificial intelligence and technology as tools for transforming businesses, 
-                  empowering individuals through education, and bringing hope to communities through 
+                <p>
+                  To leverage artificial intelligence and technology as tools
+                  for transforming businesses, empowering individuals through
+                  education, and bringing hope to communities through
                   compassionate service.
                 </p>
               </div>
-              <div style={{
-                textAlign: 'center',
-                padding: '2rem',
-              }}>
-                <div style={{
-                  fontSize: '3rem',
-                  marginBottom: '1rem',
-                }}>
-                  👁️
+
+              <div className="about-mv-card">
+                <div className="about-mv-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28">
+                    <path
+                      d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                    />
+                    <circle cx="12" cy="12" r="3" fill="currentColor" />
+                  </svg>
                 </div>
-                <h3 style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '400',
-                  fontFamily: 'var(--font-serif)',
-                  marginBottom: '1rem',
-                }}>
+                <h3>
                   Our <span className="gold-italic">Vision</span>
                 </h3>
-                <p style={{
-                  fontSize: '1rem',
-                  lineHeight: 1.7,
-                  color: 'var(--gray-600)',
-                  fontFamily: 'var(--font-serif)',
-                }}>
-                  To become Africa's leading provider of reliable AI technology solutions, recognized 
-                  for innovation, integrity, and measurable impact across education, healthcare, and 
+                <p>
+                  To become Africa&rsquo;s leading provider of reliable AI
+                  technology solutions, recognised for innovation, integrity,
+                  and measurable impact across education, healthcare, and
                   business sectors.
                 </p>
               </div>
@@ -199,107 +179,39 @@ export default function About() {
           </div>
         </section>
 
-        {/* Meet Our Team Section */}
-        <section className="section">
+        {/* ============ TEAM ============ */}
+        <section className="section about-team">
           <div className="container">
-            <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-              <h2 style={{
-                fontSize: '2rem',
-                fontWeight: '400',
-                fontFamily: 'var(--font-serif)',
-                marginBottom: '1rem',
-              }}>
+            <div className="about-section-head">
+              <h2>
                 Meet <span className="gold-italic">Our Team</span>
               </h2>
-              <div style={{
-                width: '60px',
-                height: '2px',
-                backgroundColor: 'var(--gold)',
-                margin: '0 auto',
-              }} />
+              <div className="about-rule" />
             </div>
 
-            <div className="grid grid-4" style={{ gap: '2rem' }}>
+            <div className="about-team-grid">
               {teamMembers.map((member, idx) => (
-                <div key={idx} className="card" style={{ textAlign: 'center' }}>
-                  <div style={{
-                    width: '150px',
-                    height: '150px',
-                    borderRadius: '50%',
-                    overflow: 'hidden',
-                    margin: '0 auto 1rem',
-                    backgroundColor: 'var(--gray-200)',
-                  }}>
-                    <img 
-                      src={member.image} 
-                      alt={member.name}
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                      }}
-                    />
+                <div key={idx} className="about-team-card">
+                  <div className="about-team-photo">
+                    <img src={member.image} alt={member.name} />
                   </div>
-                  <h3 style={{
-                    fontSize: '1.1rem',
-                    fontWeight: '500',
-                    marginBottom: '0.25rem',
-                    fontFamily: 'var(--font-serif)',
-                  }}>
-                    {member.name}
-                  </h3>
-                  <p className="gold-italic" style={{
-                    fontSize: '0.85rem',
-                    marginBottom: '0.5rem',
-                  }}>
-                    {member.role}
-                  </p>
-                  <p style={{
-                    fontSize: '0.8rem',
-                    color: 'var(--gray-600)',
-                  }}>
-                    {member.bio}
-                  </p>
+                  <h3 className="about-team-name">{member.name}</h3>
+                  <p className="about-team-role gold-italic">{member.role}</p>
+                  <p className="about-team-bio">{member.bio}</p>
                 </div>
               ))}
             </div>
 
-            {/* Planned Hires */}
-            <div style={{
-              marginTop: '3rem',
-              textAlign: 'center',
-              padding: '2rem',
-              backgroundColor: 'var(--gray-50)',
-              borderRadius: '12px',
-            }}>
-              <h3 style={{
-                fontSize: '1.25rem',
-                fontWeight: '400',
-                fontFamily: 'var(--font-serif)',
-                marginBottom: '1rem',
-              }}>
-                🚀 <span className="gold-italic">Planned Key Hires</span>
+            {/* Planned hires */}
+            <div className="about-hires">
+              <h3>
+                <span className="gold-italic">Planned Key Hires</span>
               </h3>
-              <div style={{
-                display: 'flex',
-                justifyContent: 'center',
-                gap: '2rem',
-                flexWrap: 'wrap',
-              }}>
-                <span style={{
-                  padding: '0.5rem 1rem',
-                  backgroundColor: 'white',
-                  borderRadius: '4px',
-                  fontSize: '0.9rem',
-                }}>
+              <div className="about-hires-list">
+                <span className="about-hire-chip">
                   Education Partnerships Manager
                 </span>
-                <span style={{
-                  padding: '0.5rem 1rem',
-                  backgroundColor: 'white',
-                  borderRadius: '4px',
-                  fontSize: '0.9rem',
-                }}>
+                <span className="about-hire-chip">
                   Student (Community) Ambassadors
                 </span>
               </div>
@@ -307,78 +219,36 @@ export default function About() {
           </div>
         </section>
 
-        {/* Founder Section - Short Summary with Link */}
-        <section style={{
-          backgroundColor: 'var(--charcoal)',
-          color: 'white',
-          padding: '4rem 0',
-        }}>
+        {/* ============ FOUNDER ============ */}
+        <section className="section about-founder">
           <div className="container">
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'auto 1fr',
-              gap: '3rem',
-              alignItems: 'center',
-            }}>
-              {/* Founder Image */}
-              <div>
-                <div style={{
-                  width: '180px',
-                  height: '180px',
-                  borderRadius: '50%',
-                  overflow: 'hidden',
-                  backgroundColor: 'var(--gray-700)',
-                }}>
-                  <img 
-                    src={taiwoImage} 
-                    alt="Ajayi Taiwo Bright"
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                    }}
-                  />
-                </div>
+            <div className="about-founder-card">
+              <div className="about-founder-photo">
+                <img src={taiwoImage} alt="Ajayi Taiwo Bright" />
               </div>
 
-              {/* Founder Info */}
-              <div>
-                <h2 style={{
-                  fontSize: '2rem',
-                  fontWeight: '400',
-                  fontFamily: 'var(--font-serif)',
-                  marginBottom: '0.5rem',
-                }}>
+              <div className="about-founder-content">
+                <div className="about-founder-eyebrow">Founder&rsquo;s Note</div>
+                <h2>
                   Meet the <span className="gold-italic">Founder</span>
                 </h2>
-                <h3 style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '400',
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--font-serif)',
-                }}>
-                  Ajayi Taiwo Bright
-                </h3>
-                <p style={{
-                  fontSize: '1rem',
-                  lineHeight: 1.7,
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--font-serif)',
-                }}>
-                  Ajayi Taiwo Bright is a Nigerian AI application developer, educator, and tech entrepreneur 
-                  based in Owerri, Nigeria. As founder of <span className="gold-italic">BB AITECH</span>, he leads product innovation 
-                  and develops AI solutions for schools, businesses, and healthcare institutions.
+                <h3 className="about-founder-name">Ajayi Taiwo Bright</h3>
+                <p>
+                  Ajayi Taiwo Bright is a Nigerian AI application developer,
+                  educator, and tech entrepreneur based in Owerri, Nigeria. As
+                  founder of <span className="gold-italic">BB AITECH</span>, he
+                  leads product innovation and develops AI solutions for
+                  schools, businesses, and healthcare institutions.
                 </p>
-                <Link to="/taiwo-bright-ajayi">
-                  <button className="btn btn-outline">
-                    Learn More About the Founder →
-                  </button>
+                <Link to="/taiwo-bright-ajayi" className="about-founder-btn">
+                  Learn More About the Founder <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
           </div>
         </section>
       </main>
+
       <Footer />
     </>
   );
