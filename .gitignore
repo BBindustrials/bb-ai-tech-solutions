@@ -46,3 +46,4 @@ node_modules/.vite/
 
 # Vite cache
 .vite/
+.vercel

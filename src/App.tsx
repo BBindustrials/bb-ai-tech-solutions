@@ -1,3 +1,4 @@
+// BUILD: 2026-09-29 — CSS restructure
 import { RouterProvider } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { router } from './routes';
